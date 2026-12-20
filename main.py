@@ -266,6 +266,38 @@ def draw_background():
     C.circle(180, 158, 26, rgb("#ffe9a8"))
     C.circle(180, 158, 16, rgb("#fff6d0"))
 
+    # Wall shelf with jars + a potted plant (fills the bare left wall).
+    C.rect(48, 296, 272, 12, rgb("#8a6a42"))
+    C.rect(48, 308, 272, 5, shade(rgb("#8a6a42"), 0.8))
+    for cx, cy, r, fill in ((92, 264, 24, rgb("#e8862e")),
+                            (152, 258, 27, rgb("#7cc46a")),
+                            (212, 266, 22, rgb("#d9382b"))):
+        C.ellipse(cx, cy, r, r + 8, rgb("#d9eef5"))
+        C.ellipse(cx, cy + 6, r - 5, r, fill)
+        C.rect(cx - r + 2, cy - r - 12, 2 * r - 4, 10, rgb("#8a6a42"))
+    C.poly([(268, 296), (292, 296), (288, 268), (272, 268)], rgb("#b3562e"))
+    C.circle(280, 252, 22, rgb("#4da34d"))
+    C.circle(266, 260, 14, rgb("#5cb85c"))
+    C.circle(294, 260, 14, rgb("#5cb85c"))
+
+    # Lower shelf: stacked bowls + teapot (fills wall left of the dog).
+    C.rect(44, 470, 170, 12, rgb("#8a6a42"))
+    C.rect(44, 482, 170, 5, shade(rgb("#8a6a42"), 0.8))
+    C.ellipse(92, 452, 34, 12, rgb("#3f7d5a"))
+    C.ellipse(92, 442, 34, 10, rgb("#2e5d42"))
+    C.ellipse(92, 434, 28, 9, rgb("#e8b06a"))
+    C.ellipse(92, 426, 22, 8, rgb("#d9382b"))
+    C.ellipse(168, 448, 24, 20, rgb("#3f7d5a"))
+    C.poly([(188, 438), (206, 432), (200, 452)], rgb("#2e5d42"))
+    C.arc(146, 448, 12, 90, 270, 6, rgb("#2e5d42"))
+    C.circle(168, 426, 6, rgb("#2e5d42"))
+
+    # Striped dish towel on a hook (fills wall right of the clock).
+    C.circle(560, 296, 7, BROWN_DARK)
+    C.poly([(536, 300), (584, 300), (580, 396), (540, 396)], rgb("#f3e2bd"))
+    C.poly([(536, 300), (584, 300), (583, 322), (537, 322)], rgb("#e86a6a"))
+    C.poly([(539, 360), (581, 360), (580, 382), (540, 382)], rgb("#e86a6a"))
+
     # Wall clock (dots only, no numbers) + framed bone picture.
     C.circle(520, 118, 44, WHITE)
     C.ring(520, 118, 44, 6, BROWN_DARK)
